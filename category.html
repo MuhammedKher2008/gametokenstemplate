@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AH1 Digital Services - Category</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-surface: #12121a; --bg-card: #1a1a28; --accent-purple: #6c3bff; --accent-cyan: #00d4ff; --accent-gold: #f0b429; --text-primary: #ffffff; --text-secondary: #8b8fa8; --border-glass: rgba(108, 59, 255, 0.2); --glow-purple: 0 0 20px rgba(108, 59, 255, 0.4); --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3); --radius-card: 16px; --transition: all 0.3s ease; }
+body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 16px; min-font-size: 15px; scroll-behavior: smooth; overflow-x: hidden; padding-top: 80px;}
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+a:hover { color: var(--accent-cyan); }
+.glass-card { background: rgba(26,26,40,0.8); backdrop-filter: blur(10px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); transition: var(--transition); }
+.glass-card:hover { border-color: var(--accent-purple); box-shadow: var(--glow-purple); transform: translateY(-4px); }
+.glass-nav { background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-glass); transition: var(--transition); padding: 15px 0; }
+.glass-nav.scrolled { background: rgba(10,10,15,0.95); padding: 10px 0; box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+.navbar-brand { font-weight: 700; color: #fff !important; font-size: 1.5rem; }
+.nav-link { color: var(--text-secondary) !important; font-weight: 600; transition: var(--transition); position: relative; }
+.nav-link:hover, .nav-link.active { color: var(--accent-purple) !important; }
+.nav-link.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: var(--accent-purple); border-radius: 2px; }
+.btn-custom-outline { border: 2px solid var(--accent-purple); color: var(--accent-purple); background: transparent; font-weight: 600; border-radius: 8px; padding: 8px 20px; transition: var(--transition); }
+.btn-custom-outline:hover { background: var(--accent-purple); color: #fff; box-shadow: var(--glow-purple); }
+.btn-custom-fill { background: var(--accent-purple); color: #fff; font-weight: 600; border-radius: 8px; padding: 8px 20px; border: 2px solid var(--accent-purple); transition: var(--transition); }
+.btn-custom-fill:hover { background: #562ee6; border-color: #562ee6; box-shadow: var(--glow-purple); color: #fff; }
+.lang-btn { background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary); border-radius: 20px; padding: 5px 12px; font-size: 0.85rem; font-weight: 600; transition: var(--transition); margin: 0 2px; }
+.lang-btn.active { background: var(--accent-purple); color: #fff; border-color: var(--accent-purple); }
+/* Footer */
+.footer { background: #050508; padding: 50px 0 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px;}
+.footer-title { font-weight: 700; margin-bottom: 20px; color: #fff; }
+.footer ul { list-style: none; padding: 0; }
+.footer ul li { margin-bottom: 10px; }
+.footer ul li a { color: var(--text-secondary); }
+.footer ul li a:hover { color: var(--accent-purple); }
+.social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; color: #fff; transition: var(--transition); font-size: 1.2rem;}
+.social-icons a.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-icons a.tg { background: #0088cc; }
+.social-icons a.wa { background: #25d366; }
+.social-icons a:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+[dir="rtl"] .social-icons a { margin-right: 0; margin-left: 10px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; margin-top: 30px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Category specific */
+.category-header { text-align: center; padding: 60px 0 40px; position: relative; }
+.breadcrumb { justify-content: center; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-secondary); }
+.breadcrumb a { color: var(--accent-cyan); }
+.breadcrumb-item + .breadcrumb-item::before { color: var(--text-secondary); content: "›"; }
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before { content: "‹"; }
+.cat-emoji-large { font-size: 5rem; display: block; margin-bottom: 15px; }
+.filter-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass); color: var(--text-primary); border-radius: 50px; padding: 8px 25px; transition: var(--transition); font-weight: 600; }
+.filter-btn:hover { border-color: var(--accent-purple); }
+.filter-btn.active { background: var(--accent-purple); border-color: var(--accent-purple); box-shadow: var(--glow-purple); }
+.search-container { max-width: 600px; margin: 0 auto 40px; position: relative; }
+.search-input { width: 100%; background: rgba(26,26,40,0.9); border: 1px solid var(--border-glass); color: #fff; padding: 15px 20px 15px 50px; border-radius: 50px; font-size: 1.1rem; }
+[dir="rtl"] .search-input { padding: 15px 50px 15px 20px; }
+.search-input:focus { outline: none; border-color: var(--accent-purple); box-shadow: var(--glow-purple); }
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 1.2rem; }
+[dir="rtl"] .search-icon { left: auto; right: 20px; }
+
+/* Products Grid */
+.product-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.product-banner { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+.product-body { padding: 20px; text-align: center; display: flex; flex-direction: column; flex-grow: 1; }
+.product-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+.product-price { color: var(--accent-gold); font-weight: 700; font-size: 1.2rem; margin-bottom: 20px; background: rgba(240,180,41,0.1); padding: 5px 15px; border-radius: 20px; display: inline-block; }
+.product-btn { width: 100%; margin-top: auto; display: block; }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); display: none;}
+.empty-state i { font-size: 4rem; display: block; margin-bottom: 20px; opacity: 0.5;}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top glass-nav" id="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">⚡ AH1 Services</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="filter: invert(1);"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_home">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="category.html?cat=games" data-i18n="nav_cat">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav_about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="d-flex align-items-center bg-dark rounded-pill p-1 border border-secondary">
+                    <button id="btn-en" class="lang-btn active" onclick="switchLang('en')">🇺🇸 EN</button>
+                    <button id="btn-ar" class="lang-btn" onclick="switchLang('ar')">🇸🇦 AR</button>
+                </div>
+                <a href="login.html" class="btn-custom-outline" data-i18n="nav_login">Login</a>
+                <a href="login.html#register" class="btn-custom-fill" data-i18n="nav_register">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="category-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" data-i18n="nav_home">Home</a></li>
+                <li class="breadcrumb-item active" id="bc-cat-name" aria-current="page">Games</li>
+            </ol>
+        </nav>
+        <span class="cat-emoji-large" id="cat-emoji">🎮</span>
+        <h1 id="cat-title" style="font-weight:900;">Games</h1>
+        <p class="text-secondary" id="cat-desc">Explore the best digital services for your category.</p>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all')" data-i18n="filter_all">All</button>
+        <button class="filter-btn" onclick="setFilter('mobile')" data-i18n="filter_mobile">Mobile</button>
+        <button class="filter-btn" onclick="setFilter('pc')" data-i18n="filter_pc">PC</button>
+        <button class="filter-btn" onclick="setFilter('console')" data-i18n="filter_console">Console</button>
+    </div>
+
+    <div class="search-container">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search products...">
+    </div>
+
+    <div class="row g-4" id="products-grid">
+        <!-- 12 Products injected by JS -->
+    </div>
+    
+    <div class="empty-state" id="empty-state">
+        <i class="bi bi-search"></i>
+        <h4 data-i18n="empty_state">No products found matching your search.</h4>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a href="index.html" class="navbar-brand d-block mb-3">⚡ AH1 Services</a>
+                <p data-i18n="hero_sub" class="text-secondary">Fastest & cheapest platform for game top-ups and digital services in the Arab world</p>
+                <div class="text-secondary mt-3">📞 0934261424</div>
+            </div>
+            <div class="col-md-4">
+                <h5 class="footer-title" data-i18n="quick_links">Quick Links</h5>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="category.html?cat=games" data-i18n="nav_cat">Categories</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5 class="footer-title" data-i18n="social">Social</h5>
+                <div class="social-icons">
+                    <a href="#" class="ig"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="tg"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="wa"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#" class="wa"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" data-i18n="footer_copy">© 2026 AH1 Services — Designed by ahminix</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const translations = {
+  en: {
+    nav_home: "Home", nav_cat: "Categories", nav_about: "About", nav_contact: "Contact", nav_login: "Login", nav_register: "Register",
+    hero_sub: "Fastest & cheapest platform for game top-ups and digital services in the Arab world",
+    search_placeholder: "Search for a product...",
+    quick_links: "Quick Links", social: "Social", footer_copy: "© 2026 AH1 Services — Designed by ahminix",
+    from_price: "From $", order_now: "Order Now",
+    filter_all: "All", filter_mobile: "Mobile", filter_pc: "PC", filter_console: "Console",
+    empty_state: "No products found matching your search.",
+    cat_games: "Games", cat_apps: "Applications"
+  },
+  ar: {
+    nav_home: "الرئيسية", nav_cat: "الأقسام", nav_about: "من نحن", nav_contact: "تواصل معنا", nav_login: "تسجيل الدخول", nav_register: "إنشاء حساب",
+    hero_sub: "أسرع وأرخص منصة لشحن الألعاب والخدمات الرقمية في العالم العربي",
+    search_placeholder: "ابحث عن منتج...",
+    quick_links: "روابط سريعة", social: "التواصل الاجتماعي", footer_copy: "© 2026 AH1 Services — برمجة وتصميم ahminix",
+    from_price: "من $", order_now: "اطلب الآن",
+    filter_all: "الكل", filter_mobile: "جوال", filter_pc: "كمبيوتر", filter_console: "أجهزة كونسول",
+    empty_state: "لم يتم العثور على منتجات تطابق بحثك.",
+    cat_games: "الألعاب", cat_apps: "التطبيقات"
+  }
+};
+let currentLang = "en";
+
+const products = [
+    { id: "pubg", en: "PUBG Mobile UC", ar: "ببجي موبايل", emoji: "🎮", type: "mobile", price: 5, color: "linear-gradient(135deg, #ff9a9e, #fecfef)" },
+    { id: "freefire", en: "Free Fire Gems", ar: "فري فاير جواهر", emoji: "🔥", type: "mobile", price: 3, color: "linear-gradient(135deg, #a18cd1, #fbc2eb)" },
+    { id: "fortnite", en: "Fortnite V-Bucks", ar: "فورتنايت", emoji: "⚡", type: "console", price: 8, color: "linear-gradient(135deg, #84fab0, #8fd3f4)" },
+    { id: "ludo", en: "Yalla Ludo Gold", ar: "يلا لودو ذهب", emoji: "🎲", type: "mobile", price: 2, color: "linear-gradient(135deg, #fccb90, #d57eeb)" },
+    { id: "fc", en: "FC Mobile Points", ar: "FC موبايل", emoji: "⚽", type: "mobile", price: 4, color: "linear-gradient(135deg, #e0c3fc, #8ec5fc)" },
+    { id: "valorant", en: "Valorant Points", ar: "فالورانت بوينتس", emoji: "🎯", type: "pc", price: 10, color: "linear-gradient(135deg, #fa709a, #fee140)" },
+    { id: "mlbb", en: "Mobile Legends", ar: "موبايل ليجندز", emoji: "⚔️", type: "mobile", price: 5, color: "linear-gradient(135deg, #4facfe, #00f2fe)" },
+    { id: "arena", en: "Arena Breakout", ar: "ارينا بريك اوت", emoji: "🛡️", type: "mobile", price: 6, color: "linear-gradient(135deg, #43e97b, #38f9d7)" },
+    { id: "koa", en: "King of Avalon", ar: "ملك أفالون", emoji: "👑", type: "mobile", price: 15, color: "linear-gradient(135deg, #f093fb, #f5576c)" },
+    { id: "8ball", en: "8 Ball Pool Coins", ar: "بلياردو 8 بول", emoji: "🎱", type: "mobile", price: 1, color: "linear-gradient(135deg, #5ee7df, #b490ca)" },
+    { id: "coc", en: "Clash of Clans Gems", ar: "كلاش اوف كلانس", emoji: "🏰", type: "mobile", price: 5, color: "linear-gradient(135deg, #c3cfe2, #c3cfe2)" },
+    { id: "brawl", en: "Brawl Stars Gems", ar: "براول ستارز", emoji: "🌟", type: "mobile", price: 4, color: "linear-gradient(135deg, #667eea, #764ba2)" }
+];
+
+function renderProducts(filterType = 'all', query = '') {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = '';
+    let count = 0;
+    
+    products.forEach(p => {
+        if (filterType !== 'all' && p.type !== filterType) return;
+        const nameText = currentLang === 'en' ? p.en : p.ar;
+        if (query && !nameText.toLowerCase().includes(query)) return;
+        
+        count++;
+        const col = document.createElement('div');
+        col.className = 'col-6 col-lg-3 product-item';
+        col.innerHTML = `
+            <div class="glass-card product-card">
+                <div class="product-banner" style="background:${p.color}">${p.emoji}</div>
+                <div class="product-body">
+                    <h4 class="product-title">${nameText}</h4>
+                    <div class="product-price"><span>${translations[currentLang].from_price}</span>${p.price}</div>
+                    <a href="product.html?id=${p.id}" class="btn-custom-fill product-btn">${translations[currentLang].order_now}</a>
+                </div>
+            </div>
+        `;
+        grid.appendChild(col);
+    });
+    
+    document.getElementById('empty-state').style.display = count === 0 ? 'block' : 'none';
+}
+
+function setFilter(type) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    renderProducts(type, document.getElementById('searchInput').value.toLowerCase());
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    const activeFilter = document.querySelector('.filter-btn.active').getAttribute('onclick').match(/'([^']+)'/)[1];
+    renderProducts(activeFilter, e.target.value.toLowerCase());
+});
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("lang", lang);
+  document.body.style.fontFamily = lang === "ar" ? "'Cairo', sans-serif" : "'Inter', sans-serif";
+  
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang][key]) el.textContent = translations[lang][key];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (translations[lang][key]) el.setAttribute("placeholder", translations[lang][key]);
+  });
+  
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("btn-" + lang).classList.add("active");
+  
+  // Update header text based on param (default Games for demo)
+  document.getElementById('bc-cat-name').textContent = translations[lang].cat_games || "Games";
+  document.getElementById('cat-title').textContent = translations[lang].cat_games || "Games";
+  
+  renderProducts('all', document.getElementById('searchInput').value.toLowerCase());
+}
+
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Init
+switchLang('en');
+</script>
+</body>
+</html>

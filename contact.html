@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AH1 Digital Services - Contact Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-surface: #12121a; --bg-card: #1a1a28; --accent-purple: #6c3bff; --accent-cyan: #00d4ff; --accent-gold: #f0b429; --text-primary: #ffffff; --text-secondary: #8b8fa8; --border-glass: rgba(108, 59, 255, 0.2); --glow-purple: 0 0 20px rgba(108, 59, 255, 0.4); --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3); --radius-card: 16px; --transition: all 0.3s ease; }
+body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 16px; min-font-size: 15px; scroll-behavior: smooth; overflow-x: hidden; padding-top: 80px;}
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+a:hover { color: var(--accent-cyan); }
+.glass-card { background: rgba(26,26,40,0.8); backdrop-filter: blur(10px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); transition: var(--transition); }
+.glass-card:hover { border-color: var(--accent-purple); box-shadow: var(--glow-purple); transform: translateY(-4px); }
+.glass-nav { background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-glass); transition: var(--transition); padding: 15px 0; }
+.glass-nav.scrolled { background: rgba(10,10,15,0.95); padding: 10px 0; box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+.navbar-brand { font-weight: 700; color: #fff !important; font-size: 1.5rem; }
+.nav-link { color: var(--text-secondary) !important; font-weight: 600; transition: var(--transition); position: relative; }
+.nav-link:hover, .nav-link.active { color: var(--accent-purple) !important; }
+.nav-link.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: var(--accent-purple); border-radius: 2px; }
+.btn-custom-outline { border: 2px solid var(--accent-purple); color: var(--accent-purple); background: transparent; font-weight: 600; border-radius: 8px; padding: 8px 20px; transition: var(--transition); }
+.btn-custom-outline:hover { background: var(--accent-purple); color: #fff; box-shadow: var(--glow-purple); }
+.btn-custom-fill { background: var(--accent-purple); color: #fff; font-weight: 600; border-radius: 8px; padding: 8px 20px; border: 2px solid var(--accent-purple); transition: var(--transition); }
+.btn-custom-fill:hover { background: #562ee6; border-color: #562ee6; box-shadow: var(--glow-purple); color: #fff; }
+.lang-btn { background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary); border-radius: 20px; padding: 5px 12px; font-size: 0.85rem; font-weight: 600; transition: var(--transition); margin: 0 2px; }
+.lang-btn.active { background: var(--accent-purple); color: #fff; border-color: var(--accent-purple); }
+.footer { background: #050508; padding: 50px 0 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px;}
+.footer-title { font-weight: 700; margin-bottom: 20px; color: #fff; }
+.footer ul { list-style: none; padding: 0; }
+.footer ul li { margin-bottom: 10px; }
+.footer ul li a { color: var(--text-secondary); }
+.footer ul li a:hover { color: var(--accent-purple); }
+.social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; color: #fff; transition: var(--transition); font-size: 1.2rem;}
+.social-icons a.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-icons a.tg { background: #0088cc; }
+.social-icons a.wa { background: #25d366; }
+.social-icons a:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+[dir="rtl"] .social-icons a { margin-right: 0; margin-left: 10px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; margin-top: 30px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Contact specific */
+.page-header { text-align: center; padding: 60px 0 40px; position: relative; }
+.page-title { font-size: 3rem; font-weight: 900; margin-bottom: 15px; }
+.page-sub { font-size: 1.1rem; color: var(--text-secondary); }
+
+.contact-card { text-align: center; padding: 30px 20px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;}
+.contact-icon { font-size: 2.5rem; margin-bottom: 15px; background: -webkit-linear-gradient(45deg, var(--accent-purple), var(--accent-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.contact-val { font-size: 1.2rem; font-weight: 700; }
+
+.btn-wa-large { width: 100%; padding: 15px; font-size: 1.2rem; background: #25d366; border: none; border-radius: 12px; color: #fff; font-weight: 600; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px;}
+.btn-wa-large:hover { background: #1ebd5a; transform: translateY(-2px); color: #fff; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);}
+
+.hours-table { width: 100%; margin-top: 20px; color: var(--text-secondary); }
+.hours-table td { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.hours-table tr:last-child td { border-bottom: none; }
+
+.form-control-glass { background: rgba(10,10,15,0.5); border: 1px solid var(--border-glass); color: #fff; padding: 12px 15px; border-radius: 8px; transition: var(--transition); }
+.form-control-glass:focus { background: rgba(10,10,15,0.8); border-color: var(--accent-purple); box-shadow: var(--glow-purple); color: #fff; outline: none; }
+.form-control-glass::placeholder { color: var(--text-secondary); }
+
+.btn-submit { width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; border: none; background: linear-gradient(45deg, var(--accent-purple), #8a5cff); color: #fff; transition: var(--transition); }
+.btn-submit:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: var(--glow-purple); color: #fff;}
+
+.success-msg { display: none; color: #52c41a; background: rgba(82, 196, 26, 0.1); padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; border: 1px solid rgba(82, 196, 26, 0.3);}
+
+/* Accordion */
+.accordion-item { background: transparent; border: none; margin-bottom: 15px; }
+.accordion-button { background: rgba(26,26,40,0.8); color: #fff; font-weight: 600; border: 1px solid var(--border-glass); border-radius: 12px !important; padding: 20px; box-shadow: none !important; }
+.accordion-button:not(.collapsed) { background: rgba(108,59,255,0.1); color: #fff; border-color: var(--accent-purple); box-shadow: none; }
+.accordion-button::after { filter: invert(1); }
+.accordion-collapse { border: 1px solid var(--border-glass); border-top: none; border-radius: 0 0 12px 12px; background: rgba(26,26,40,0.4); margin-top: -5px; }
+.accordion-body { color: var(--text-secondary); padding: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top glass-nav" id="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">⚡ AH1 Services</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="filter: invert(1);"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="category.html?cat=games" data-i18n="nav_cat">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav_about">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="d-flex align-items-center bg-dark rounded-pill p-1 border border-secondary">
+                    <button id="btn-en" class="lang-btn active" onclick="switchLang('en')">🇺🇸 EN</button>
+                    <button id="btn-ar" class="lang-btn" onclick="switchLang('ar')">🇸🇦 AR</button>
+                </div>
+                <a href="login.html" class="btn-custom-outline" data-i18n="nav_login">Login</a>
+                <a href="login.html#register" class="btn-custom-fill" data-i18n="nav_register">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title" data-i18n="contact_title">Contact Us</h1>
+        <p class="page-sub" data-i18n="contact_sub">We're here to help you 24/7</p>
+    </div>
+
+    <!-- Contact Cards Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="glass-card contact-card">
+                <i class="bi bi-telephone-fill contact-icon"></i>
+                <div class="contact-val">0934261424</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card contact-card">
+                <i class="bi bi-instagram contact-icon" style="background: linear-gradient(45deg, #f09433, #bc1888); -webkit-background-clip: text;"></i>
+                <div class="contact-val">@ah1services</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card contact-card">
+                <i class="bi bi-telegram contact-icon" style="background: #0088cc; -webkit-background-clip: text;"></i>
+                <div class="contact-val">@ah1services</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <!-- Left Col -->
+        <div class="col-lg-5">
+            <a href="#" class="btn-wa-large mb-4">
+                <i class="bi bi-whatsapp"></i> WhatsApp
+            </a>
+            
+            <div class="glass-card p-4">
+                <h4 class="font-weight-bold mb-3" data-i18n="hours_title">Operating Hours</h4>
+                <table class="hours-table">
+                    <tr>
+                        <td data-i18n="hours_d1">Sat–Thu</td>
+                        <td class="text-end text-white">10:00 AM – 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="hours_d2">Friday</td>
+                        <td class="text-end text-white">12:00 PM – 11:00 PM</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="mt-4">
+                <h5 class="mb-3" data-i18n="social">Social</h5>
+                <div class="social-icons">
+                    <a href="#" class="ig"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="tg"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="wa"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Col -->
+        <div class="col-lg-7">
+            <div class="glass-card p-4 p-md-5">
+                <h3 class="mb-4" data-i18n="send_msg">Send Message</h3>
+                <form onsubmit="handleContact(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control form-control-glass" data-i18n-placeholder="name" placeholder="Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control form-control-glass" data-i18n-placeholder="email" placeholder="Email" required>
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="form-control form-control-glass" data-i18n-placeholder="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control form-control-glass" rows="4" data-i18n-placeholder="msg" placeholder="Message" required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn-submit" data-i18n="send_msg">Send Message</button>
+                            <div class="success-msg" id="contact-success" data-i18n="msg_sent">Message sent! We'll reply soon.</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ -->
+    <div class="mt-5 pt-5">
+        <h2 class="text-center mb-5 font-weight-bold" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" data-i18n="faq_q1">How long does delivery take?</button></h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a1">Most orders are delivered instantly or within 5-10 minutes.</div></div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" data-i18n="faq_q2">What payment methods do you accept?</button></h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a2">We accept credit cards, PayPal, and local payment methods.</div></div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" data-i18n="faq_q3">Is my account information safe?</button></h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a3">Yes, we use industry-standard encryption to protect your data.</div></div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" data-i18n="faq_q4">How do I track my order?</button></h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a4">You can track your order status in your account dashboard.</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a href="index.html" class="navbar-brand d-block mb-3">⚡ AH1 Services</a>
+                <p data-i18n="hero_sub" class="text-secondary">Fastest & cheapest platform for game top-ups and digital services in the Arab world</p>
+                <div class="text-secondary mt-3">📞 0934261424</div>
+            </div>
+            <div class="col-md-4">
+                <h5 class="footer-title" data-i18n="quick_links">Quick Links</h5>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="category.html?cat=games" data-i18n="nav_cat">Categories</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5 class="footer-title" data-i18n="social">Social</h5>
+                <div class="social-icons">
+                    <a href="#" class="ig"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="tg"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="wa"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#" class="wa"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" data-i18n="footer_copy">© 2026 AH1 Services — Designed by ahminix</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const translations = {
+  en: {
+    nav_home: "Home", nav_cat: "Categories", nav_about: "About", nav_contact: "Contact", nav_login: "Login", nav_register: "Register",
+    hero_sub: "Fastest & cheapest platform for game top-ups and digital services in the Arab world",
+    quick_links: "Quick Links", social: "Social", footer_copy: "© 2026 AH1 Services — Designed by ahminix",
+    contact_title: "Contact Us", contact_sub: "We're here to help you 24/7",
+    hours_title: "Operating Hours", hours_d1: "Sat–Thu", hours_d2: "Friday",
+    send_msg: "Send Message", name: "Name", email: "Email", subject: "Subject", msg: "Message", msg_sent: "Message sent! We'll reply soon.",
+    faq_title: "Frequently Asked Questions", faq_q1: "How long does delivery take?", faq_a1: "Most orders are delivered instantly or within 5-10 minutes.", faq_q2: "What payment methods do you accept?", faq_a2: "We accept credit cards, PayPal, and local payment methods.", faq_q3: "Is my account information safe?", faq_a3: "Yes, we use industry-standard encryption to protect your data.", faq_q4: "How do I track my order?", faq_a4: "You can track your order status in your account dashboard."
+  },
+  ar: {
+    nav_home: "الرئيسية", nav_cat: "الأقسام", nav_about: "من نحن", nav_contact: "تواصل معنا", nav_login: "تسجيل الدخول", nav_register: "إنشاء حساب",
+    hero_sub: "أسرع وأرخص منصة لشحن الألعاب والخدمات الرقمية في العالم العربي",
+    quick_links: "روابط سريعة", social: "التواصل الاجتماعي", footer_copy: "© 2026 AH1 Services — برمجة وتصميم ahminix",
+    contact_title: "تواصل معنا", contact_sub: "نحن هنا لمساعدتك على مدار الساعة",
+    hours_title: "أوقات العمل", hours_d1: "السبت–الخميس", hours_d2: "الجمعة",
+    send_msg: "إرسال رسالة", name: "الاسم", email: "البريد الإلكتروني", subject: "الموضوع", msg: "الرسالة", msg_sent: "تم إرسال رسالتك! سنرد عليك قريباً.",
+    faq_title: "الأسئلة الشائعة", faq_q1: "كم يستغرق التسليم؟", faq_a1: "معظم الطلبات يتم تسليمها فوراً أو خلال 5-10 دقائق.", faq_q2: "ما طرق الدفع المتاحة؟", faq_a2: "نقبل البطاقات الائتمانية، باي بال، وطرق الدفع المحلية.", faq_q3: "هل معلومات حسابي آمنة؟", faq_a3: "نعم، نستخدم تشفيراً بمعايير الصناعة لحماية بياناتك.", faq_q4: "كيف أتابع طلبي؟", faq_a4: "يمكنك متابعة حالة طلبك في لوحة تحكم حسابك."
+  }
+};
+
+let currentLang = "en";
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("lang", lang);
+  document.body.style.fontFamily = lang === "ar" ? "'Cairo', sans-serif" : "'Inter', sans-serif";
+  
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang][key]) el.textContent = translations[lang][key];
+  });
+  
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (translations[lang][key]) el.setAttribute("placeholder", translations[lang][key]);
+  });
+  
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("btn-" + lang).classList.add("active");
+}
+
+function handleContact(e) {
+    e.preventDefault();
+    const succ = document.getElementById('contact-success');
+    succ.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { succ.style.display = 'none'; }, 4000);
+}
+
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Init
+switchLang('en');
+</script>
+</body>
+</html>
